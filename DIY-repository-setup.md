@@ -27,7 +27,7 @@ npm i -S react react-dom react-router-dom
 -  i -S stands for install and save, installs packages locally in the project under dependencies
 
 ``` 
-npm i -D babel-cli babel-preset-react
+npm i -D babel-cli babel-preset-react babel-plugin-transform-class-properties
 ```
 - i -D stands for install-save-dev, installs packages locally in the project under dev-dependencies
 
@@ -64,6 +64,23 @@ PS: Local installation is recommended! If you want to install the packages globa
 },
 "standard": {
   "parser": "babel-eslint"
+}
+```
+### Webpack config file
+
+- In order to use ES6-7 JS syntax (features) the [transform-class-properties](https://babeljs.io/docs/plugins/transform-class-properties/) plugin needs to be installed and added to the babel configuration. This is how the babel loader part of the **webpack.config.js** file should look like:
+
+```
+{
+ test: /\.js$/,
+ include: /src/,
+ exclude: /node_modules/,
+ use: {
+  loader: 'babel-loader',
+  options: {
+    presets: ['react', 'env'],
+    plugins: ['transform-class-properties']
+  }
 }
 ```
 
