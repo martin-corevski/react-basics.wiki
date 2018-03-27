@@ -1,0 +1,85 @@
+# Step by step guide
+
+- This wiki page is for those that want to create the repository from scratch in order to learn more about React setup.
+
+## Install node
+
+- Node.js for [windows](https://nodejs.org/en/)
+- Node.js for [linux](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions)
+- Node.js npm [cheat-sheet](https://gist.github.com/AvnerCohen/4051934)
+
+## Project folder and initialization
+
+- UNIX commands
+```
+mkdir "directory-name" 
+cd "directory-name"
+npm init
+```
+
+### Installed packages
+
+- For Webpack setup please refer to this [wiki](https://github.com/martin-corevski/webpack-basics/wiki/DIY-repository-setup) and the [repository](https://github.com/martin-corevski/webpack-basics)
+
+``` 
+npm i -S react react-dom react-router-dom
+```
+-  i -S stands for install and save, installs packages locally in the project under dependencies
+
+``` 
+npm i -D babel-cli babel-preset-react
+```
+- i -D stands for install-save-dev, installs packages locally in the project under dev-dependencies
+
+- Linter packages installed, I am using [Atom](https://atom.io/) and I had some problems with my linters, specifically [linter-js-standard](https://atom.io/packages/linter-js-standard). In order to resolve the issues i installed the **[standard](https://github.com/standard/standard#how-do-i-use-experimental-javascript-es-next-features)** and **[babel-eslint](https://github.com/babel/babel-eslint)** packages.
+
+```
+npm i -D babel-eslint standard
+```
+
+PS: Local installation is recommended! If you want to install the packages globally you can use `i -g`
+
+### Package json file
+
+- Then update package.json or create/update .babelrc file in the root directory, for the webpack setup and package.json updates please refer to this [wiki](https://github.com/martin-corevski/webpack-basics/wiki/DIY-repository-setup)
+
+```
+"babel": {
+    "presets": [
+      "react",
+      ["env", {
+        "targets": {
+          "browsers": ["last 2 versions",  "safari >= 7"]
+        }
+      }]
+    ]
+}
+```
+
+- If you installed the linter packages you need to add **standard parser** and you can add it just after scripts or wherever you please inside package.json
+
+```
+"scripts" : {
+  …
+},
+"standard": {
+  "parser": "babel-eslint"
+}
+```
+
+### Js files
+
+- Everything is documented inside the files.
+- Additional docs on:
+1. Babel [installation](https://babeljs.io/docs/setup/#installation), [preset-env](http://babeljs.io/docs/plugins/preset-env/) and [preset-react](http://babeljs.io/docs/plugins/preset-react/)
+2. React [hash-router](https://github.com/ReactTraining/react-router/blob/master/packages/react-router-dom/docs/api/HashRouter.md) and [router-quick-start](https://github.com/ReactTraining/react-router/blob/master/packages/react-router-dom/docs/guides/quick-start.md)
+
+### Folder structure
+
+- The folder structure can be updated and then all the paths in `webpack.config.js` need to be updated accordingly. 
+- Here are some articles on React project folder structure:
+1. From [reactjs-org](https://reactjs.org/docs/faq-structure.html)
+2. Blog [atomic-web-design](http://bradfrost.com/blog/post/atomic-web-design/)
+3. How to structure [react-project](https://daveceddia.com/react-project-structure/)
+4. How to organize [large-react-project](https://www.sitepoint.com/organize-large-react-application/)
+5. **But is there a 100% correct way to structure [react-app](https://hackernoon.com/the-100-correct-way-to-structure-a-react-app-or-why-theres-no-such-thing-3ede534ef1ed)?**
