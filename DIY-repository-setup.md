@@ -45,14 +45,7 @@ PS: Local installation is recommended! If you want to install the packages globa
 
 ```
 "babel": {
-    "presets": [
-      "react",
-      ["env", {
-        "targets": {
-          "browsers": ["last 2 versions",  "safari >= 7"]
-        }
-      }]
-    ]
+    "presets": ["react", "env"]
 }
 ```
 
