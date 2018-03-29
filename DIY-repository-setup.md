@@ -37,6 +37,12 @@ npm i -D babel-cli babel-preset-react babel-plugin-transform-class-properties ba
 npm i -D babel-eslint standard
 ```
 
+- There are two main [options](https://stackoverflow.com/questions/38699039/setting-complex-react-inline-styles-such-as-hover-active-on-react-components-su?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) to choose from when working with CSS and React:
+1. CSS modules with scoped classes [css-modules](https://github.com/css-modules/css-modules) and a [Webpack demo](https://github.com/css-modules/webpack-demo). With this option all the classes are local scoped by default, if we want to make them globally scoped we need to add **:global** in front of the class name. In order to enable this option please see the **webpack.config.js** update for css-loader.
+2. Inline styles but since React's inline styling doesn't support some basic effects like **:hover** you need to install a library:
+* [Radium](https://github.com/FormidableLabs/radium) `npm i -S radium`
+* [Aphrodite](https://github.com/Khan/aphrodite) `npm i -S aphrodite`
+
 PS: Local installation is recommended! If you want to install the packages globally you can use `i -g`
 
 ### Package json file
@@ -75,6 +81,22 @@ PS: Local installation is recommended! If you want to install the packages globa
     presets: ['react', 'env'],
     plugins: ['transform-class-properties', 'transform-object-rest-spread']
   }
+}
+```
+
+- [css-loader modules update](https://github.com/webpack-contrib/css-loader#modules) this is how the CSS loader should look like:
+
+```
+{
+  test: /\.(css|scss|sass)$/,
+  use: extractTextPlugin.extract({
+    use: [
+      'css-loader?modules&importLoaders=1&localIdentName=[name]__[local]___[hash:base64:5]',
+      'postcss-loader',
+      'sass-loader'
+    ],
+    fallback: 'style-loader'
+  })
 }
 ```
 
