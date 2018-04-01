@@ -43,6 +43,12 @@ npm i -D babel-eslint standard
 * [Radium](https://github.com/FormidableLabs/radium) `npm i -S radium`
 * [Aphrodite](https://github.com/Khan/aphrodite) `npm i -S aphrodite`
 
+- PropTypes is now a separate package, see [link](https://reactjs.org/docs/typechecking-with-proptypes.html)
+
+```
+npm i -S prop-types
+```
+
 PS: Local installation is recommended! If you want to install the packages globally you can use `i -g`
 
 ### Package json file
