@@ -27,7 +27,7 @@ npm i -S react react-dom react-router-dom
 -  i -S stands for install and save, installs packages locally in the project under dependencies
 
 ``` 
-npm i -D babel-cli babel-preset-react babel-plugin-transform-class-properties babel-plugin-transform-object-rest-spread
+npm i -D babel-cli babel-preset-react babel-plugin-transform-class-properties babel-plugin-transform-object-rest-spread babel-plugin-syntax-dynamic-import
 ```
 - i -D stands for install-save-dev, installs packages locally in the project under dev-dependencies
 
@@ -74,6 +74,7 @@ PS: Local installation is recommended! If you want to install the packages globa
 ### Webpack config file
 
 - In order to use ES6-7 JS syntax (features) the [transform-class-properties](https://babeljs.io/docs/plugins/transform-class-properties/) plugin needs to be installed and added to the babel configuration. For the ability to use the spread operator for objects (example: `let itSpread = {…someObject}`) the [transform-object-rest-spread](https://babeljs.io/docs/plugins/transform-object-rest-spread/) plugin needs to be installed.
+- The import() method is made available by the syntax dynamic import plugin. Enables async load of components, bonus package [react-loadable](https://github.com/jamiebuilds/react-loadable)
 - This is how the babel loader part of the **webpack.config.js** file should look like:
 
 ```
@@ -85,7 +86,7 @@ PS: Local installation is recommended! If you want to install the packages globa
   loader: 'babel-loader',
   options: {
     presets: ['react', 'env'],
-    plugins: ['transform-class-properties', 'transform-object-rest-spread']
+    plugins: ['transform-class-properties', 'transform-object-rest-spread', 'syntax-dynamic-import']
   }
 }
 ```
