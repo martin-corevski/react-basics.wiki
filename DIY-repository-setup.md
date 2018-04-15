@@ -31,10 +31,28 @@ npm i -D babel-cli babel-preset-react babel-plugin-transform-class-properties ba
 ```
 - i -D stands for install-save-dev, installs packages locally in the project under dev-dependencies
 
+- Testing with [Jest](https://facebook.github.io/jest/docs/en/getting-started.html) ([identity-obj-proxy](https://github.com/keyanzhang/identity-obj-proxy)) and [Enzyme](https://github.com/airbnb/enzyme)
+
+```
+npm i -D jest jest-cli babel-jest identity-obj-proxy enzyme enzyme-adapter-react-16 react-test-renderer
+```
+
 - Linter packages installed, I am using [Atom](https://atom.io/) and I had some problems with my linters, specifically [linter-js-standard](https://atom.io/packages/linter-js-standard). In order to resolve the issues i installed the **[standard](https://github.com/standard/standard#how-do-i-use-experimental-javascript-es-next-features)** and **[babel-eslint](https://github.com/babel/babel-eslint)** packages.
 
 ```
 npm i -D babel-eslint standard
+```
+
+- More on linting, [Prettier](https://prettier.io/) and ESLint (follow [this](https://eslint.org/docs/user-guide/getting-started) guide).
+
+```
+npm i -D eslint
+```
+
+- After creating your `.eslintrc` file you will need to install [prettier-eslint](https://github.com/prettier/prettier-eslint) in order to use Prettier and ESLint fix on your files.
+
+```
+npm i -D prettier-eslint
 ```
 
 - There are two main [options](https://stackoverflow.com/questions/38699039/setting-complex-react-inline-styles-such-as-hover-active-on-react-components-su?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) to choose from when working with CSS and React:
@@ -53,7 +71,7 @@ PS: Local installation is recommended! If you want to install the packages globa
 
 ### Package json file
 
-- Then update package.json or create/update .babelrc file in the root directory, for the webpack setup and package.json updates please refer to this [wiki](https://github.com/martin-corevski/webpack-basics/wiki/DIY-repository-setup)
+- Then update package.json or create/update .babelrc (**THIS IS HIGHLY RECOMMENDED**) file in the root directory, for the webpack setup and package.json updates please refer to this [wiki](https://github.com/martin-corevski/webpack-basics/wiki/DIY-repository-setup)
 
 ```
 "babel": {
@@ -68,9 +86,75 @@ PS: Local installation is recommended! If you want to install the packages globa
   …
 },
 "standard": {
-  "parser": "babel-eslint"
+  "parser": "babel-eslint",
+  "globals": ["shallow", "render", "mount", "describe", "it", "expect"]
 }
 ```
+
+### Testing setup files
+
+- Jest config file in root directory
+
+```
+module.exports = {
+  setupFiles: [
+    '<rootDir>/config/tests-setup.js'
+  ],
+  transform: {
+    '^.+\\.(jsx|js)?$': '<rootDir>/node_modules/babel-jest'
+  },
+  moduleNameMapper: {
+    '^.+\\.(css|scss)$': 'identity-obj-proxy'
+  }
+}
+```
+
+- Jest setup file for Enzyme init, this file is in a separate config folder 
+
+```
+import Enzyme, { shallow, render, mount } from 'enzyme'
+import Adapter from 'enzyme-adapter-react-16'
+
+Enzyme.configure({ adapter: new Adapter() })
+
+// Make Enzyme functions available in all test files without importing
+global.shallow = shallow
+global.render = render
+global.mount = mount
+
+```
+
+### Eslintrc file
+
+- Parser added, space before function and jsx single quotes because of the standard js rules.
+
+```
+{
+  "env": {
+    "browser": true,
+    "es6": true
+  },
+  "extends": "eslint:recommended",
+  "parser": "babel-eslint",
+  "parserOptions": {
+    "ecmaFeatures": {
+      "experimentalObjectRestSpread": true,
+      "jsx": true
+    },
+    "sourceType": "module"
+  },
+  "plugins": ["react"],
+  "rules": {
+    "indent": ["error", 2],
+    "linebreak-style": ["error", "unix"],
+    "quotes": ["error", "single"],
+    "semi": ["error", "never"],
+    "space-before-function-paren": ["error", "always"],
+    "jsx-quotes": ["error", "prefer-single"]
+  }
+}
+```
+
 ### Webpack config file
 
 - In order to use ES6-7 JS syntax (features) the [transform-class-properties](https://babeljs.io/docs/plugins/transform-class-properties/) plugin needs to be installed and added to the babel configuration. For the ability to use the spread operator for objects (example: `let itSpread = {…someObject}`) the [transform-object-rest-spread](https://babeljs.io/docs/plugins/transform-object-rest-spread/) plugin needs to be installed.
