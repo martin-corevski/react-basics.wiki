@@ -22,7 +22,7 @@ npm init
 - For Webpack setup please refer to this [wiki](https://github.com/martin-corevski/webpack-basics/wiki/DIY-repository-setup) and the [repository](https://github.com/martin-corevski/webpack-basics)
 
 ``` 
-npm i -S react react-dom react-router-dom
+npm i -S react react-dom react-router-dom react-transition-group
 ```
 -  i -S stands for install and save, installs packages locally in the project under dependencies
 
