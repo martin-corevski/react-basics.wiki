@@ -126,7 +126,7 @@ global.mount = mount
 
 ### Eslintrc file
 
-- Parser added, space before function and jsx single quotes because of the standard js rules.
+- Parser added, space before function, jsx single quotes because of the standard js rules, generator functions spacing.
 
 ```
 {
@@ -145,15 +145,16 @@ global.mount = mount
   },
   "plugins": ["react"],
   "rules": {
-    "indent": ["error", 2],
+    "indent": ["error", 2, { "SwitchCase": 1 }],
     "linebreak-style": ["error", "unix"],
     "quotes": ["error", "single"],
     "semi": ["error", "never"],
     "space-before-function-paren": ["error", "always"],
     "jsx-quotes": ["error", "prefer-single"],
-    "generator-star-spacing": ["error", { "before": true, "after": true }]
+    "generator-star-spacing": ["error", {"before": true, "after": true}]
   }
 }
+
 ```
 
 ### Webpack config file
